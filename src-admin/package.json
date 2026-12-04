@@ -13,7 +13,7 @@
     "@iobroker/gui-components": "^10.4.8",
     "@iobroker/json-config": "^10.1.24",
     "@module-federation/vite": "^1.25.0",
-    "@mui/material": "^9.5.0",
+    "@mui/material": "^9.6.0",
     "@vitejs/plugin-react": "^6.3.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
