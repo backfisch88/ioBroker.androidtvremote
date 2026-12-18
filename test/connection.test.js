@@ -203,3 +203,66 @@ describe('link check', () => {
         assert.strictEqual(await adapter.probePort('127.0.0.1', 1, 1000), false);
     });
 });
+
+describe('app refresh after power-on', () => {
+    async function setup() {
+        const adapter = loadAdapter([true]);
+        adapter.appRefreshDelayMs = 100;
+        await adapter.connect();
+        const remote = adapter.remotes[0];
+        remote.emit('ready');
+        await tick();
+        let connects = 0;
+        adapter.connect = async () => {
+            connects++;
+        };
+        return { adapter, remote, connects: () => connects };
+    }
+    const wait = () => new Promise(resolve => setTimeout(resolve, 250));
+
+    it('reconnects when no app is reported after power-on from standby', async () => {
+        const { remote, connects } = await setup();
+        remote.emit('powered', false);
+        await tick();
+        remote.emit('powered', true);
+        await wait();
+        assert.strictEqual(connects(), 1);
+    });
+
+    it('does not reconnect when the TV reports the app itself', async () => {
+        const { adapter, remote, connects } = await setup();
+        remote.emit('powered', false);
+        await tick();
+        remote.emit('powered', true);
+        remote.emit('current_app', 'com.netflix.ninja');
+        await wait();
+        assert.strictEqual(connects(), 0);
+        assert.strictEqual(adapter.states['info.currentAppId'], 'com.netflix.ninja');
+    });
+
+    it('does not reconnect for the first power report after a connect', async () => {
+        const { remote, connects } = await setup();
+        remote.emit('powered', true);
+        await wait();
+        assert.strictEqual(connects(), 0);
+    });
+
+    it('does not reconnect when the TV is switched off again or the remote was replaced', async () => {
+        const first = await setup();
+        first.remote.emit('powered', false);
+        await tick();
+        first.remote.emit('powered', true);
+        first.remote.emit('powered', false);
+        await wait();
+        assert.strictEqual(first.connects(), 0);
+
+        const second = await setup();
+        second.remote.emit('powered', false);
+        await tick();
+        second.remote.emit('powered', true);
+        await tick();
+        second.adapter.remote = null;
+        await wait();
+        assert.strictEqual(second.connects(), 0);
+    });
+});

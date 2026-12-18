@@ -170,6 +170,10 @@ A single "unpaired" report from the device (the TV also sends it when it switche
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.3 (2026-12-18)
+
+- Fixed: current app was empty after the TV woke up from standby
+
 ### 0.3.2 (2026-11-28)
 
 - Fixed: instance turned yellow when the TV was switched off and sometimes did not reconnect when it came back

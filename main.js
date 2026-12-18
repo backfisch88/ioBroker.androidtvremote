@@ -44,6 +44,9 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
         this.needsFreshConnect = false;
         this.probeFailures = 0;
         this.linkWatchTimer = null;
+        this.appRefreshTimer = null;
+        this.appRefreshDelayMs = 6000;
+        this.appSeenSinceWake = true;
         this.dataDir = '';
         this.credentialsFile = '';
         this.lastPowered = null;
@@ -492,6 +495,7 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
             this.needsFreshConnect = false;
             this.probeFailures = 0;
             this.clearReconnect();
+            this.clearAppRefresh();
             await this.setStateAsync('info.pairingRequired', false, true);
             await this.setConnected(true);
             this.lastRemoteReady = Date.now();
@@ -505,7 +509,14 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
         });
 
         on('powered', async powered => {
+            const wasOff = this.lastPowered === false;
             this.lastPowered = !!powered;
+            // Synchronous on purpose: a current_app report right behind this event must not be overwritten.
+            if (!powered) {
+                this.clearAppRefresh();
+            } else if (wasOff) {
+                this.scheduleAppRefresh(remote);
+            }
             await this.setStateAsync('info.powered', !!powered, true);
             await this.setStateAsync('control.power', !!powered, true);
             if (!powered) {
@@ -535,6 +546,7 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
                 return;
             }
 
+            this.appSeenSinceWake = true;
             const mapped = this.appNameMap()[appId];
             await this.setStateAsync('info.currentAppId', appId, true);
             await this.setStateAsync('info.currentApp', mapped || this.friendlyAppName(appId), true);
@@ -585,6 +597,32 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
             this.reconnectTimer = null;
             void this.connect();
         }, seconds * 1000);
+    }
+
+    /**
+     * The TV reports its foreground app only when connecting and when the app changes. The app states are cleared
+     * at power-off, so after power-on without an app report a new connection makes the TV send it again.
+     *
+     * @param {object} remote remote instance that reported the power-on
+     */
+    scheduleAppRefresh(remote) {
+        this.clearAppRefresh();
+        this.appSeenSinceWake = false;
+        this.appRefreshTimer = this.setTimeout(() => {
+            this.appRefreshTimer = null;
+            if (this.stopping || remote !== this.remote || this.lastPowered !== true || this.appSeenSinceWake) {
+                return;
+            }
+            this.log.debug('No app reported after power-on, reconnecting to refresh it.');
+            void this.connect();
+        }, this.appRefreshDelayMs);
+    }
+
+    clearAppRefresh() {
+        if (this.appRefreshTimer) {
+            this.clearTimeout(this.appRefreshTimer);
+            this.appRefreshTimer = null;
+        }
     }
 
     /**
@@ -1213,6 +1251,7 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
                 this.clearTimeout(this.linkWatchTimer);
                 this.linkWatchTimer = null;
             }
+            this.clearAppRefresh();
             this.stopCastMonitor();
             await this.setStateAsync('info.connection', false, true);
             if (this.remote) {
