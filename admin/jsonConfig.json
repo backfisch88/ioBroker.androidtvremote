@@ -17,8 +17,8 @@
     },
     "host": {
       "type": "text",
-      "label": "IP-Adresse / Hostname (manuell)",
-      "help": "IP-Adresse manuell eingeben oder oben ein Gerät auswählen.",
+      "label": "IP address / hostname (manual)",
+      "help": "Enter the IP address manually or select a device above.",
       "newLine": true,
       "xs": 12,
       "md": 6,
@@ -28,7 +28,7 @@
     },
     "deviceName": {
       "type": "text",
-      "label": "Anzeigename beim Pairing",
+      "label": "Display name during pairing",
       "default": "ioBroker",
       "xs": 12,
       "md": 6,
@@ -38,7 +38,7 @@
     },
     "pairingPort": {
       "type": "number",
-      "label": "Pairing-Port",
+      "label": "Pairing port",
       "default": 6467,
       "min": 1,
       "max": 65535,
@@ -51,7 +51,7 @@
     },
     "remotePort": {
       "type": "number",
-      "label": "Remote-Port",
+      "label": "Remote port",
       "default": 6466,
       "min": 1,
       "max": 65535,
@@ -63,7 +63,7 @@
     },
     "reconnectSeconds": {
       "type": "number",
-      "label": "Reconnect nach Sekunden",
+      "label": "Reconnect after seconds",
       "default": 15,
       "min": 5,
       "max": 3600,
@@ -75,7 +75,7 @@
     },
     "hint": {
       "type": "staticText",
-      "text": "Beim ersten Start zeigt der Fernseher einen Pairing-Code. Diesen unter Objekte → androidtvremote.X → control → pairingCode eintragen. Danach wird das Zertifikat lokal gespeichert.",
+      "text": "On first startup, the TV displays a pairing code. Enter it under Objects → androidtvremote.X → control → pairingCode. The certificate is then stored locally.",
       "xs": 12,
       "sm": 12,
       "md": 12,
@@ -84,7 +84,7 @@
     },
     "enableCast": {
       "type": "checkbox",
-      "label": "Cast-Medieninfos aktivieren",
+      "label": "Enable Cast media information",
       "default": true,
       "newLine": true,
       "xs": 12,
@@ -95,7 +95,7 @@
     },
     "castPollSeconds": {
       "type": "number",
-      "label": "Cast-Abfrage alle Sekunden",
+      "label": "Cast polling interval in seconds",
       "default": 5,
       "min": 3,
       "max": 60,
@@ -107,7 +107,7 @@
     },
     "debugProtocol": {
       "type": "checkbox",
-      "label": "Protokoll-Debug aktivieren",
+      "label": "Enable protocol debugging",
       "default": false,
       "newLine": true,
       "xs": 12,

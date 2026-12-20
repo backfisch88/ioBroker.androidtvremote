@@ -1,12 +1,12 @@
 {
-  "IP-Adresse / Hostname (manuell)": "Dirección IP / nombre de host (manual)",
-  "IP-Adresse manuell eingeben oder oben ein Gerät auswählen.": "Introduce la dirección IP manualmente o selecciona un dispositivo arriba.",
-  "Anzeigename beim Pairing": "Nombre mostrado durante la vinculación",
-  "Pairing-Port": "Puerto de vinculación",
-  "Remote-Port": "Puerto de control remoto",
-  "Reconnect nach Sekunden": "Reconectar después de unos segundos",
-  "Protokoll-Debug aktivieren": "Activar depuración del protocolo",
-  "Beim ersten Start zeigt der Fernseher einen Pairing-Code. Diesen unter Objekte → androidtvremote.X → control → pairingCode eintragen. Danach wird das Zertifikat lokal gespeichert.": "En el primer inicio, el televisor muestra un código de vinculación. Introdúcelo en Objetos → androidtvremote.X → control → pairingCode. El certificado se guarda localmente.",
-  "Cast-Medieninfos aktivieren": "Activar información multimedia de Cast",
-  "Cast-Abfrage alle Sekunden": "Intervalo de consulta de Cast en segundos"
+  "IP address / hostname (manual)": "Dirección IP / nombre de host (manual)",
+  "Enter the IP address manually or select a device above.": "Introduce la dirección IP manualmente o selecciona un dispositivo arriba.",
+  "Display name during pairing": "Nombre mostrado durante la vinculación",
+  "Pairing port": "Puerto de vinculación",
+  "Remote port": "Puerto de control remoto",
+  "Reconnect after seconds": "Reconectar después de unos segundos",
+  "Enable protocol debugging": "Activar depuración del protocolo",
+  "On first startup, the TV displays a pairing code. Enter it under Objects → androidtvremote.X → control → pairingCode. The certificate is then stored locally.": "En el primer inicio, el televisor muestra un código de vinculación. Introdúcelo en Objetos → androidtvremote.X → control → pairingCode. El certificado se guarda localmente.",
+  "Enable Cast media information": "Activar información multimedia de Cast",
+  "Cast polling interval in seconds": "Intervalo de consulta de Cast en segundos"
 }

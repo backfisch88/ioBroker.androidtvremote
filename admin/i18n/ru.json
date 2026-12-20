@@ -1,12 +1,12 @@
 {
-  "IP-Adresse / Hostname (manuell)": "IP-адрес / имя хоста (вручную)",
-  "IP-Adresse manuell eingeben oder oben ein Gerät auswählen.": "Введите IP-адрес вручную или выберите устройство выше.",
-  "Anzeigename beim Pairing": "Отображаемое имя при сопряжении",
-  "Pairing-Port": "Порт сопряжения",
-  "Remote-Port": "Порт удалённого управления",
-  "Reconnect nach Sekunden": "Повторное подключение через несколько секунд",
-  "Protokoll-Debug aktivieren": "Включить отладку протокола",
-  "Beim ersten Start zeigt der Fernseher einen Pairing-Code. Diesen unter Objekte → androidtvremote.X → control → pairingCode eintragen. Danach wird das Zertifikat lokal gespeichert.": "При первом запуске телевизор показывает код сопряжения. Введите его в Объекты → androidtvremote.X → control → pairingCode. После этого сертификат сохраняется локально.",
-  "Cast-Medieninfos aktivieren": "Включить информацию о мультимедиа Cast",
-  "Cast-Abfrage alle Sekunden": "Интервал опроса Cast в секундах"
+  "IP address / hostname (manual)": "IP-адрес / имя хоста (вручную)",
+  "Enter the IP address manually or select a device above.": "Введите IP-адрес вручную или выберите устройство выше.",
+  "Display name during pairing": "Отображаемое имя при сопряжении",
+  "Pairing port": "Порт сопряжения",
+  "Remote port": "Порт удалённого управления",
+  "Reconnect after seconds": "Повторное подключение через несколько секунд",
+  "Enable protocol debugging": "Включить отладку протокола",
+  "On first startup, the TV displays a pairing code. Enter it under Objects → androidtvremote.X → control → pairingCode. The certificate is then stored locally.": "При первом запуске телевизор показывает код сопряжения. Введите его в Объекты → androidtvremote.X → control → pairingCode. После этого сертификат сохраняется локально.",
+  "Enable Cast media information": "Включить информацию о мультимедиа Cast",
+  "Cast polling interval in seconds": "Интервал опроса Cast в секундах"
 }

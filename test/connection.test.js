@@ -266,3 +266,37 @@ describe('app refresh after power-on', () => {
         assert.strictEqual(second.connects(), 0);
     });
 });
+
+describe('object migration', () => {
+    it('sets value.volume for the read-only volume level and removes obsolete states', async () => {
+        const adapter = loadAdapter([]);
+        const created = {};
+        const extended = {};
+        const deleted = [];
+        adapter.setObjectNotExistsAsync = async (id, obj) => {
+            created[id] = obj;
+        };
+        adapter.extendObjectAsync = async (id, obj) => {
+            extended[id] = obj;
+        };
+        adapter.delObjectAsync = async id => {
+            deleted.push(id);
+            if (id === 'info.watchdogReconnects') {
+                throw new Error('not found');
+            }
+        };
+        await adapter.ensureObjects();
+        assert.strictEqual(created['info.volume.level'].common.role, 'value.volume');
+        assert.strictEqual(created['info.volume.level'].common.write, false);
+        assert.strictEqual(extended['info.volume.level'].common.role, 'value.volume');
+        assert.deepStrictEqual(deleted, ['info.remotePortReachable', 'info.watchdogReconnects']);
+        for (const [id, obj] of Object.entries(created)) {
+            if (obj.common.role === 'button') {
+                assert.strictEqual(obj.common.read, false, id);
+            }
+            if (obj.common.role && obj.common.role.startsWith('level.')) {
+                assert.strictEqual(obj.common.write, true, id);
+            }
+        }
+    });
+});

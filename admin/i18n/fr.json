@@ -1,12 +1,12 @@
 {
-  "IP-Adresse / Hostname (manuell)": "Adresse IP / nom d'hôte (manuel)",
-  "IP-Adresse manuell eingeben oder oben ein Gerät auswählen.": "Saisissez l'adresse IP manuellement ou sélectionnez un appareil ci-dessus.",
-  "Anzeigename beim Pairing": "Nom affiché lors de l'association",
-  "Pairing-Port": "Port d'association",
-  "Remote-Port": "Port de télécommande",
-  "Reconnect nach Sekunden": "Reconnexion après quelques secondes",
-  "Protokoll-Debug aktivieren": "Activer le débogage du protocole",
-  "Beim ersten Start zeigt der Fernseher einen Pairing-Code. Diesen unter Objekte → androidtvremote.X → control → pairingCode eintragen. Danach wird das Zertifikat lokal gespeichert.": "Au premier démarrage, le téléviseur affiche un code d'association. Saisissez-le dans Objets → androidtvremote.X → control → pairingCode. Le certificat est ensuite enregistré localement.",
-  "Cast-Medieninfos aktivieren": "Activer les informations multimédias Cast",
-  "Cast-Abfrage alle Sekunden": "Intervalle d'interrogation Cast en secondes"
+  "IP address / hostname (manual)": "Adresse IP / nom d'hôte (manuel)",
+  "Enter the IP address manually or select a device above.": "Saisissez l'adresse IP manuellement ou sélectionnez un appareil ci-dessus.",
+  "Display name during pairing": "Nom affiché lors de l'association",
+  "Pairing port": "Port d'association",
+  "Remote port": "Port de télécommande",
+  "Reconnect after seconds": "Reconnexion après quelques secondes",
+  "Enable protocol debugging": "Activer le débogage du protocole",
+  "On first startup, the TV displays a pairing code. Enter it under Objects → androidtvremote.X → control → pairingCode. The certificate is then stored locally.": "Au premier démarrage, le téléviseur affiche un code d'association. Saisissez-le dans Objets → androidtvremote.X → control → pairingCode. Le certificat est ensuite enregistré localement.",
+  "Enable Cast media information": "Activer les informations multimédias Cast",
+  "Cast polling interval in seconds": "Intervalle d'interrogation Cast en secondes"
 }

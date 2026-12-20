@@ -170,6 +170,12 @@ A single "unpaired" report from the device (the TV also sends it when it switche
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.4 (2026-12-20)
+
+- Fixed: role of `info.volume.level` is now `value.volume`
+- Removed: obsolete states `info.remotePortReachable` and `info.watchdogReconnects`
+- Changed: English texts in the admin UI, updated test dependencies
+
 ### 0.3.3 (2026-12-18)
 
 - Fixed: current app was empty after the TV woke up from standby

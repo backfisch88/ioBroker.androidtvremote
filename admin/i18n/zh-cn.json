@@ -1,12 +1,12 @@
 {
-  "IP-Adresse / Hostname (manuell)": "IP 地址 / 主机名（手动）",
-  "IP-Adresse manuell eingeben oder oben ein Gerät auswählen.": "手动输入 IP 地址，或在上方选择设备。",
-  "Anzeigename beim Pairing": "配对时显示的名称",
-  "Pairing-Port": "配对端口",
-  "Remote-Port": "遥控端口",
-  "Reconnect nach Sekunden": "重新连接等待秒数",
-  "Protokoll-Debug aktivieren": "启用协议调试",
-  "Beim ersten Start zeigt der Fernseher einen Pairing-Code. Diesen unter Objekte → androidtvremote.X → control → pairingCode eintragen. Danach wird das Zertifikat lokal gespeichert.": "首次启动时，电视会显示配对码。请在 对象 → androidtvremote.X → control → pairingCode 中输入。证书随后保存在本地。",
-  "Cast-Medieninfos aktivieren": "启用 Cast 媒体信息",
-  "Cast-Abfrage alle Sekunden": "Cast 轮询间隔（秒）"
+  "IP address / hostname (manual)": "IP 地址 / 主机名（手动）",
+  "Enter the IP address manually or select a device above.": "手动输入 IP 地址，或在上方选择设备。",
+  "Display name during pairing": "配对时显示的名称",
+  "Pairing port": "配对端口",
+  "Remote port": "遥控端口",
+  "Reconnect after seconds": "重新连接等待秒数",
+  "Enable protocol debugging": "启用协议调试",
+  "On first startup, the TV displays a pairing code. Enter it under Objects → androidtvremote.X → control → pairingCode. The certificate is then stored locally.": "首次启动时，电视会显示配对码。请在 对象 → androidtvremote.X → control → pairingCode 中输入。证书随后保存在本地。",
+  "Enable Cast media information": "启用 Cast 媒体信息",
+  "Cast polling interval in seconds": "Cast 轮询间隔（秒）"
 }

@@ -1,12 +1,12 @@
 {
-  "IP-Adresse / Hostname (manuell)": "Indirizzo IP / nome host (manuale)",
-  "IP-Adresse manuell eingeben oder oben ein Gerät auswählen.": "Inserisci l'indirizzo IP manualmente o seleziona un dispositivo sopra.",
-  "Anzeigename beim Pairing": "Nome visualizzato durante l'associazione",
-  "Pairing-Port": "Porta di associazione",
-  "Remote-Port": "Porta del telecomando",
-  "Reconnect nach Sekunden": "Riconnetti dopo alcuni secondi",
-  "Protokoll-Debug aktivieren": "Abilita debug del protocollo",
-  "Beim ersten Start zeigt der Fernseher einen Pairing-Code. Diesen unter Objekte → androidtvremote.X → control → pairingCode eintragen. Danach wird das Zertifikat lokal gespeichert.": "Al primo avvio, la TV mostra un codice di associazione. Inseriscilo in Oggetti → androidtvremote.X → control → pairingCode. Il certificato viene quindi salvato localmente.",
-  "Cast-Medieninfos aktivieren": "Abilita informazioni multimediali Cast",
-  "Cast-Abfrage alle Sekunden": "Intervallo di interrogazione Cast in secondi"
+  "IP address / hostname (manual)": "Indirizzo IP / nome host (manuale)",
+  "Enter the IP address manually or select a device above.": "Inserisci l'indirizzo IP manualmente o seleziona un dispositivo sopra.",
+  "Display name during pairing": "Nome visualizzato durante l'associazione",
+  "Pairing port": "Porta di associazione",
+  "Remote port": "Porta del telecomando",
+  "Reconnect after seconds": "Riconnetti dopo alcuni secondi",
+  "Enable protocol debugging": "Abilita debug del protocollo",
+  "On first startup, the TV displays a pairing code. Enter it under Objects → androidtvremote.X → control → pairingCode. The certificate is then stored locally.": "Al primo avvio, la TV mostra un codice di associazione. Inseriscilo in Oggetti → androidtvremote.X → control → pairingCode. Il certificato viene quindi salvato localmente.",
+  "Enable Cast media information": "Abilita informazioni multimediali Cast",
+  "Cast polling interval in seconds": "Intervallo di interrogazione Cast in secondi"
 }

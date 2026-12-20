@@ -249,7 +249,7 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
             'info.volume.level': {
                 name: 'Volume level',
                 type: 'number',
-                role: 'level.volume',
+                role: 'value.volume',
                 read: true,
                 write: false,
                 def: 0,
@@ -360,6 +360,16 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
         }
         // Migration: role of the mute state changed from indicator.mute to media.mute in 0.3.1.
         await this.extendObjectAsync('info.volume.muted', { common: { role: 'media.mute' } });
+        // Migration: the volume level is read-only, so the role is value.volume instead of level.volume (0.3.4).
+        await this.extendObjectAsync('info.volume.level', { common: { role: 'value.volume' } });
+        // Migration: remove states that older versions created and that are no longer used.
+        for (const id of ['info.remotePortReachable', 'info.watchdogReconnects']) {
+            try {
+                await this.delObjectAsync(id);
+            } catch {
+                // already gone
+            }
+        }
     }
 
     async loadCertificate() {

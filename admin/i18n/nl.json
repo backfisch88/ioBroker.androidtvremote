@@ -1,12 +1,12 @@
 {
-  "IP-Adresse / Hostname (manuell)": "IP-adres / hostnaam (handmatig)",
-  "IP-Adresse manuell eingeben oder oben ein Gerät auswählen.": "Voer het IP-adres handmatig in of selecteer hierboven een apparaat.",
-  "Anzeigename beim Pairing": "Weergavenaam tijdens koppelen",
-  "Pairing-Port": "Koppelingspoort",
-  "Remote-Port": "Afstandsbedieningspoort",
-  "Reconnect nach Sekunden": "Opnieuw verbinden na aantal seconden",
-  "Protokoll-Debug aktivieren": "Protocoldebugging inschakelen",
-  "Beim ersten Start zeigt der Fernseher einen Pairing-Code. Diesen unter Objekte → androidtvremote.X → control → pairingCode eintragen. Danach wird das Zertifikat lokal gespeichert.": "Bij de eerste start toont de tv een koppelingscode. Voer deze in onder Objecten → androidtvremote.X → control → pairingCode. Het certificaat wordt daarna lokaal opgeslagen.",
-  "Cast-Medieninfos aktivieren": "Cast-media-informatie inschakelen",
-  "Cast-Abfrage alle Sekunden": "Cast-controle-interval in seconden"
+  "IP address / hostname (manual)": "IP-adres / hostnaam (handmatig)",
+  "Enter the IP address manually or select a device above.": "Voer het IP-adres handmatig in of selecteer hierboven een apparaat.",
+  "Display name during pairing": "Weergavenaam tijdens koppelen",
+  "Pairing port": "Koppelingspoort",
+  "Remote port": "Afstandsbedieningspoort",
+  "Reconnect after seconds": "Opnieuw verbinden na aantal seconden",
+  "Enable protocol debugging": "Protocoldebugging inschakelen",
+  "On first startup, the TV displays a pairing code. Enter it under Objects → androidtvremote.X → control → pairingCode. The certificate is then stored locally.": "Bij de eerste start toont de tv een koppelingscode. Voer deze in onder Objecten → androidtvremote.X → control → pairingCode. Het certificaat wordt daarna lokaal opgeslagen.",
+  "Enable Cast media information": "Cast-media-informatie inschakelen",
+  "Cast polling interval in seconds": "Cast-controle-interval in seconden"
 }
