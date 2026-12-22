@@ -122,19 +122,6 @@
         "uk": "Виправлено відсутню залежність і зависання опитування Cast. Журнал англійською. Додано об'єкти каналів і опцію налагодження. Оновлення безпеки.",
         "zh-cn": "修复缺失依赖和 Cast 轮询卡住的问题。日志改为英文。新增通道对象和调试选项。安全更新。"
       },
-      "0.3.0": {
-        "en": "Added device discovery with device selection in the configuration. Media, Cast and app states are cleared when the TV is powered off.",
-        "de": "Geräteerkennung mit Geräteauswahl in der Konfiguration ergänzt. Medien-, Cast- und App-Zustände werden beim Ausschalten des Fernsehers geleert.",
-        "ru": "Добавлено обнаружение устройств с выбором в настройках. Состояния медиа, Cast и приложений очищаются при выключении телевизора.",
-        "pt": "Adicionada deteção de dispositivos com seleção na configuração. Os estados de multimédia, Cast e aplicação são limpos quando a TV é desligada.",
-        "nl": "Apparaatdetectie met apparaatselectie in de configuratie toegevoegd. Media-, Cast- en app-statussen worden gewist wanneer de tv wordt uitgeschakeld.",
-        "fr": "Ajout de la détection d'appareils avec sélection dans la configuration. Les états média, Cast et application sont effacés à l'extinction du téléviseur.",
-        "it": "Aggiunto il rilevamento dei dispositivi con selezione nella configurazione. Gli stati multimediali, Cast e app vengono azzerati allo spegnimento della TV.",
-        "es": "Añadida la detección de dispositivos con selección en la configuración. Los estados de medios, Cast y aplicación se borran al apagar el televisor.",
-        "pl": "Dodano wykrywanie urządzeń z wyborem w konfiguracji. Stany multimediów, Cast i aplikacji są czyszczone po wyłączeniu telewizora.",
-        "uk": "Додано виявлення пристроїв з вибором у налаштуваннях. Стани медіа, Cast і застосунків очищаються під час вимкнення телевізора.",
-        "zh-cn": "新增设备发现及配置中的设备选择。电视关闭时清除媒体、Cast 和应用状态。"
-      },
       "0.2.9": {
         "en": "Fixed Cast polling getting stuck after unresponsive requests. Added timeouts and automatic connection recovery.",
         "de": "Behoben: Cast- und Medieninformationen konnten nach ausbleibenden Antworten dauerhaft einfrieren. Timeouts und automatische Wiederverbindung ergänzt.",
