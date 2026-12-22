@@ -289,6 +289,8 @@ describe('object migration', () => {
         assert.strictEqual(created['info.volume.level'].common.role, 'value.volume');
         assert.strictEqual(created['info.volume.level'].common.write, false);
         assert.strictEqual(extended['info.volume.level'].common.role, 'value.volume');
+        assert.strictEqual(created['info.powered'].common.role, 'sensor.switch');
+        assert.strictEqual(extended['info.powered'].common.role, 'sensor.switch');
         assert.deepStrictEqual(deleted, ['info.remotePortReachable', 'info.watchdogReconnects']);
         for (const [id, obj] of Object.entries(created)) {
             if (obj.common.role === 'button') {

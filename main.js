@@ -161,7 +161,7 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
             'info.powered': {
                 name: 'Powered',
                 type: 'boolean',
-                role: 'indicator.power',
+                role: 'sensor.switch',
                 read: true,
                 write: false,
                 def: false,
@@ -362,6 +362,8 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
         await this.extendObjectAsync('info.volume.muted', { common: { role: 'media.mute' } });
         // Migration: the volume level is read-only, so the role is value.volume instead of level.volume (0.3.4).
         await this.extendObjectAsync('info.volume.level', { common: { role: 'value.volume' } });
+        // Migration: indicator.power is not in the role catalogue, so the power state uses sensor.switch.
+        await this.extendObjectAsync('info.powered', { common: { role: 'sensor.switch' } });
         // Migration: remove states that older versions created and that are no longer used.
         for (const id of ['info.remotePortReachable', 'info.watchdogReconnects']) {
             try {
