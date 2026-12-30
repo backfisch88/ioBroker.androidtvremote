@@ -170,6 +170,12 @@ A single "unpaired" report from the device (the TV also sends it when it switche
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.5 (2026-12-30)
+
+- Fixed: pairing no longer gets stuck after a wrong code or a closed dialog on the TV
+- Fixed: obsolete states with custom settings (history etc.) are no longer deleted
+- Changed: role of `info.volume.level` is `value` (raw volume step of the TV, not a percentage), role of `info.powered` is `sensor.switch`
+
 ### 0.3.4 (2026-12-20)
 
 - Fixed: role of `info.volume.level` is now `value.volume`

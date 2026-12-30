@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "androidtvremote",
-    "version": "0.3.4",
+    "version": "0.3.5",
     "titleLang": {
       "en": "Android TV Remote",
       "de": "Android TV Remote",
@@ -70,6 +70,19 @@
     "tier": 3,
     "type": "multimedia",
     "news": {
+      "0.3.5": {
+        "en": "Fixed pairing getting stuck after a wrong code; obsolete states with custom settings are kept; volume level role is now value.",
+        "de": "Kopplung blieb nach falschem Code hängen, behoben; veraltete Datenpunkte mit eigenen Einstellungen bleiben erhalten; Rolle des Lautstärkepegels ist jetzt value.",
+        "ru": "Исправлено зависание сопряжения после неверного кода; устаревшие состояния с пользовательскими настройками сохраняются; роль уровня громкости теперь value.",
+        "pt": "Corrigido o bloqueio do emparelhamento após um código errado; estados obsoletos com definições personalizadas são mantidos; a função do nível de volume agora é value.",
+        "nl": "Koppeling bleef hangen na een foute code, opgelost; verouderde states met eigen instellingen blijven behouden; rol van het volumeniveau is nu value.",
+        "fr": "Correction du blocage de l'appairage après un mauvais code ; les états obsolètes avec réglages personnalisés sont conservés ; le rôle du niveau de volume est maintenant value.",
+        "it": "Corretto il blocco dell'accoppiamento dopo un codice errato; gli stati obsoleti con impostazioni personalizzate vengono mantenuti; il ruolo del livello del volume ora è value.",
+        "es": "Corregido el bloqueo del emparejamiento tras un código erróneo; se conservan los estados obsoletos con ajustes personalizados; el rol del nivel de volumen ahora es value.",
+        "pl": "Naprawiono zawieszanie parowania po błędnym kodzie; przestarzałe stany z własnymi ustawieniami są zachowywane; rola poziomu głośności to teraz value.",
+        "uk": "Виправлено зависання сполучення після неправильного коду; застарілі стани з власними налаштуваннями зберігаються; роль рівня гучності тепер value.",
+        "zh-cn": "修复了输入错误代码后配对卡住的问题;带有自定义设置的过时状态将被保留;音量级别的角色现为 value。"
+      },
       "0.3.4": {
         "en": "Fixed role of the volume level state; removed obsolete states; updated test dependencies.",
         "de": "Rolle des Lautstärke-Status korrigiert; veraltete Datenpunkte entfernt; Test-Abhängigkeiten aktualisiert.",

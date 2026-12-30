@@ -249,7 +249,7 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
             'info.volume.level': {
                 name: 'Volume level',
                 type: 'number',
-                role: 'value.volume',
+                role: 'value',
                 read: true,
                 write: false,
                 def: 0,
@@ -360,13 +360,24 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
         }
         // Migration: role of the mute state changed from indicator.mute to media.mute in 0.3.1.
         await this.extendObjectAsync('info.volume.muted', { common: { role: 'media.mute' } });
-        // Migration: the volume level is read-only, so the role is value.volume instead of level.volume (0.3.4).
-        await this.extendObjectAsync('info.volume.level', { common: { role: 'value.volume' } });
+        // Migration: the level is the raw step of the TV, not a percentage, so the role is value (0.3.5).
+        await this.extendObjectAsync('info.volume.level', { common: { role: 'value' } });
         // Migration: indicator.power is not in the role catalogue, so the power state uses sensor.switch.
         await this.extendObjectAsync('info.powered', { common: { role: 'sensor.switch' } });
         // Migration: remove states that older versions created and that are no longer used.
+        // States with custom settings (history, SQL, InfluxDB) are kept, so that these settings are not lost.
         for (const id of ['info.remotePortReachable', 'info.watchdogReconnects']) {
             try {
+                const obj = await this.getObjectAsync(id);
+                if (!obj) {
+                    continue;
+                }
+                if (obj.common && obj.common.custom && Object.keys(obj.common.custom).length > 0) {
+                    this.log.warn(
+                        `Obsolete state ${id} is no longer updated. It is kept because it has custom settings and can be deleted manually.`,
+                    );
+                    continue;
+                }
                 await this.delObjectAsync(id);
             } catch {
                 // already gone
@@ -450,8 +461,16 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
             this.log.info(`Connecting to Android TV ${this.config.host}:${options.remote_port} ...`);
             const started = await this.remote.start();
             if (!started) {
-                // info.connection is left untouched: a TV that is switched off is not a connection error.
-                if (!this.unreachableLogged) {
+                if (this.pairingRequested) {
+                    // A wrong code, a closed dialog on the TV or a lost TV ends the pairing without any event.
+                    // Without this reset no new pairing code would ever be requested.
+                    this.pairingRequested = false;
+                    this.log.warn(
+                        'Pairing or connection did not complete (wrong code, closed dialog or TV not reachable). ' +
+                            `A new attempt, with a new pairing code on the TV if needed, follows in ${this.reconnectSeconds()} seconds.`,
+                    );
+                } else if (!this.unreachableLogged) {
+                    // info.connection is left untouched: a TV that is switched off is not a connection error.
                     this.unreachableLogged = true;
                     this.log.info(
                         `Android TV currently unreachable - retrying every ${this.reconnectSeconds()} seconds.`,
@@ -470,6 +489,8 @@ class AndroidTvRemoteAdapter extends utils.Adapter {
         } catch (error) {
             await this.clearPlaybackAndAppStates();
             this.log.warn(`Connection failed: ${this.errorText(error)}`);
+            // An interrupted pairing must not block the next attempt.
+            this.pairingRequested = false;
             this.scheduleReconnect();
         } finally {
             this.connecting = false;

@@ -22,6 +22,9 @@ class FakeAdapter extends EventEmitter {
         this.states[id] = val;
     }
     async extendObjectAsync() {}
+    async getObjectAsync() {
+        return null;
+    }
     setTimeout(fn, ms) {
         return setTimeout(fn, ms);
     }
@@ -268,7 +271,7 @@ describe('app refresh after power-on', () => {
 });
 
 describe('object migration', () => {
-    it('sets value.volume for the read-only volume level and removes obsolete states', async () => {
+    it('sets role value for the volume level, removes obsolete states and keeps ones with custom settings', async () => {
         const adapter = loadAdapter([]);
         const created = {};
         const extended = {};
@@ -279,6 +282,8 @@ describe('object migration', () => {
         adapter.extendObjectAsync = async (id, obj) => {
             extended[id] = obj;
         };
+        adapter.getObjectAsync = async id =>
+            id === 'info.remotePortReachable' || id === 'info.watchdogReconnects' ? { common: {} } : null;
         adapter.delObjectAsync = async id => {
             deleted.push(id);
             if (id === 'info.watchdogReconnects') {
@@ -286,9 +291,9 @@ describe('object migration', () => {
             }
         };
         await adapter.ensureObjects();
-        assert.strictEqual(created['info.volume.level'].common.role, 'value.volume');
+        assert.strictEqual(created['info.volume.level'].common.role, 'value');
         assert.strictEqual(created['info.volume.level'].common.write, false);
-        assert.strictEqual(extended['info.volume.level'].common.role, 'value.volume');
+        assert.strictEqual(extended['info.volume.level'].common.role, 'value');
         assert.strictEqual(created['info.powered'].common.role, 'sensor.switch');
         assert.strictEqual(extended['info.powered'].common.role, 'sensor.switch');
         assert.deepStrictEqual(deleted, ['info.remotePortReachable', 'info.watchdogReconnects']);
@@ -300,5 +305,36 @@ describe('object migration', () => {
                 assert.strictEqual(obj.common.write, true, id);
             }
         }
+    });
+});
+
+describe('object migration with custom settings', () => {
+    it('keeps obsolete states that have custom settings', async () => {
+        const adapter = loadAdapter([]);
+        const deleted = [];
+        adapter.setObjectNotExistsAsync = async () => {};
+        adapter.getObjectAsync = async id =>
+            id === 'info.remotePortReachable'
+                ? { common: { custom: { 'history.0': { enabled: true } } } }
+                : { common: {} };
+        adapter.delObjectAsync = async id => {
+            deleted.push(id);
+        };
+        await adapter.ensureObjects();
+        assert.deepStrictEqual(deleted, ['info.watchdogReconnects']);
+        assert.ok(adapter.logs.warn.some(line => line.includes('info.remotePortReachable')));
+    });
+});
+
+describe('failed pairing', () => {
+    it('requests a new pairing code after the pairing did not complete', async () => {
+        const adapter = loadAdapter([false]);
+        // The TV asked for a code, but the pairing ended without success (wrong code, closed dialog).
+        adapter.pairingRequested = true;
+        await adapter.connect();
+        assert.strictEqual(adapter.pairingRequested, false);
+        assert.ok(adapter.reconnectTimer, 'new attempt scheduled');
+        assert.ok(adapter.logs.warn.some(line => line.includes('Pairing or connection did not complete')));
+        adapter.clearReconnect();
     });
 });
