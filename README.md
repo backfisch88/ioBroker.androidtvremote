@@ -233,6 +233,6 @@ A single "unpaired" report from the device (the TV also sends it when it switche
 
 MIT License
 
-Copyright (c) 2026 Henrik Schönhofen <henrik.schoenhofen@icloud.com>
+Copyright (c) 2026-2027 Henrik Schönhofen <henrik.schoenhofen@icloud.com>
 
 See [LICENSE](LICENSE) for the full license text.
